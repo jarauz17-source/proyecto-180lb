@@ -2,302 +2,419 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Plan 180">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#141414">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <link rel="icon" href="data:image/png;base64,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">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>Proyecto 180 · José</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Plan 180 · Jose</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f0ede8;--bg2:#e5e0d8;--white:#fff;--black:#141414;
-  --ink:#1e1e1e;--muted:#706860;--border:#d5cfc6;
-  --red:#c03518;--amber:#c87d10;--green:#2a6e45;
-  --card:#fff;
-}
-*{margin:0;padding:0;-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-tap-highlight-color:rgba(0,0,0,0);}
-html{-webkit-text-size-adjust:100%;}
-body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;}
-
-/* ── HERO ── */
-.hero{background:var(--black);padding:56px 36px 44px;position:relative;overflow:hidden;}
-.hero::after{content:'BODY\AWEIGHT';white-space:pre;position:absolute;right:-16px;top:-8px;font-family:'Bebas Neue',sans-serif;font-size:130px;color:#1e1e1e;line-height:.88;letter-spacing:-3px;pointer-events:none;text-align:right;}
-.hero-label{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--amber);margin-bottom:14px;font-weight:600;}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(50px,9vw,82px);line-height:.88;color:#f0ede8;letter-spacing:1px;}
-.hero h1 em{font-style:normal;color:var(--red);}
-.hero-sub{margin-top:18px;color:#999;font-size:13px;max-width:480px;line-height:1.7;}
-.hero-pills{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:8px;margin-top:24px;}
-.hpill{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#ccc;font-size:11px;padding:5px 13px;border-radius:20px;font-weight:500;}
-.hpill strong{color:var(--amber);}
-
-/* ── TABS ── */
-.tabs-wrap{position:-webkit-sticky;position:sticky;top:0;z-index:200;background:var(--white);-webkit-box-shadow:0 1px 0 var(--border),0 4px 12px rgba(0,0,0,.06);box-shadow:0 1px 0 var(--border),0 4px 12px rgba(0,0,0,.06);}
-.tabs{display:-webkit-flex;display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
-.tabs::-webkit-scrollbar{display:none;}
-.tab{display:inline-block;padding:14px 20px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap;text-decoration:none;-webkit-flex-shrink:0;flex-shrink:0;font-family:'DM Sans',sans-serif;-webkit-user-select:none;user-select:none;}
-.tab.active{color:var(--red);border-bottom-color:var(--red);}
-
-/* ── LAYOUT ── */
-.section{display:none;padding:36px 36px 90px;max-width:880px;margin:0 auto;}
-.section.active{display:block;}
-.sec-title{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:2px;color:var(--black);margin-bottom:5px;}
-.sec-title em{font-style:normal;color:var(--red);}
-.sec-desc{color:var(--muted);font-size:13px;margin-bottom:28px;line-height:1.8;max-width:620px;}
-
-/* divider */
-.sdiv{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--amber);font-weight:700;margin:28px 0 14px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:10px;}
-.sdiv::after{content:'';-webkit-flex:1;flex:1;height:1px;background:var(--border);}
-
-/* badge */
-.badge{display:inline-block;font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:700;padding:5px 13px;border-radius:2px;margin-bottom:20px;}
-.badge-red{background:var(--red);color:#fff;}
-.badge-amber{background:var(--amber);color:#fff;}
-.badge-green{background:var(--green);color:#fff;}
-
-/* ── WEEK GRID ── */
-.week-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:20px;}
-.week-grid{display:-webkit-flex;display:flex;gap:6px;min-width:480px;}
-.wday{border-radius:4px;padding:14px 10px;text-align:center;-webkit-flex:1;flex:1;}
-.wday.train{background:var(--red);color:#fff;}
-.wday.cardio{background:var(--green);color:#fff;}
-.wday.rest{background:var(--bg2);color:var(--muted);}
-.wday-name{font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:4px;opacity:.85;}
-.wday-type{font-size:12px;font-weight:700;line-height:1.3;}
-.wday-note{font-size:10px;margin-top:3px;opacity:.75;}
-
-/* ── CARDS / ACCORDION ── */
-.cards{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:12px;}
-.card{background:var(--card);border:1px solid var(--border);border-radius:6px;overflow:hidden;}
-.card-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;-webkit-user-select:none;user-select:none;border-bottom:1px solid transparent;}
-.card.open .card-head{background:var(--black);border-bottom-color:#333;}
-.card-num{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--red);line-height:1;min-width:38px;}
-.card.open .card-num{color:var(--amber);}
-.card-info{-webkit-flex:1;flex:1;}
-.card-name{font-weight:700;font-size:15px;color:var(--ink);}
-.card.open .card-name{color:#f0ede8;}
-.card-sub{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
-.card.open .card-sub{color:#888;}
-.card-tag{font-size:11px;color:var(--amber);font-weight:700;letter-spacing:1px;text-transform:uppercase;}
-.chev{width:13px;height:13px;border-right:2px solid #aaa;border-bottom:2px solid #aaa;-webkit-transform:rotate(45deg);transform:rotate(45deg);-webkit-transition:-webkit-transform .25s;transition:transform .25s;-webkit-flex-shrink:0;flex-shrink:0;margin-left:6px;}
-.card.open .chev{-webkit-transform:rotate(-135deg);transform:rotate(-135deg);}
-.card-body{display:none;padding:20px;background:var(--white);}
-.card.open .card-body{display:block;}
-
-/* ── EXERCISE TABLE ── */
-.ex-block{margin-bottom:20px;}
-.ex-block-title{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--bg2);}
-table{width:100%;border-collapse:collapse;}
-thead tr{border-bottom:2px solid var(--bg2);}
-th{text-align:left;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);padding:7px 8px;font-weight:700;background:var(--bg);}
-td{padding:10px 8px;font-size:13px;border-bottom:1px solid var(--bg2);vertical-align:top;}
-tr:last-child td{border-bottom:none;}
-.exn{font-weight:700;color:var(--black);}
-.exd{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5;}
-.bs{display:inline-block;background:var(--bg2);border:1px solid var(--border);padding:3px 9px;font-size:12px;font-weight:700;color:var(--black);border-radius:2px;}
-.br{font-size:12px;color:var(--amber);font-weight:700;}
-
-/* YouTube link */
-.yt{display:inline-flex;-webkit-align-items:center;align-items:center;gap:5px;margin-top:5px;color:#c00;font-size:11px;font-weight:700;text-decoration:none;}
-.yt-ico{width:15px;height:11px;background:#c00;border-radius:2px;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;-webkit-flex-shrink:0;flex-shrink:0;}
-.yt-ico::after{content:'';border-style:solid;border-width:4px 0 4px 7px;border-color:transparent transparent transparent #fff;}
-
-/* tip boxes */
-.tip{background:#fef9f0;border-left:4px solid var(--amber);padding:12px 15px;margin-top:14px;font-size:13px;color:#5a4a1a;line-height:1.7;border-radius:0 3px 3px 0;}
-.tip strong{color:var(--black);}
-.tip-green{background:#f0f7f3;border-left:4px solid var(--green);padding:12px 15px;margin-top:14px;font-size:13px;color:#1e3d2a;line-height:1.7;border-radius:0 3px 3px 0;}
-.tip-red{background:#fdf3f1;border-left:4px solid var(--red);padding:12px 15px;margin-top:14px;font-size:13px;color:#4a1a14;line-height:1.7;border-radius:0 3px 3px 0;}
-
-/* ── PROGRESS BARS ── */
-.prog-grid{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:12px;}
-.prog-card{background:var(--card);border:1px solid var(--border);padding:18px;border-radius:4px;}
-.prog-head{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;margin-bottom:10px;}
-.prog-title{font-weight:600;font-size:14px;color:var(--black);}
-.prog-tag{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--amber);font-weight:700;background:#fef3d8;padding:3px 9px;border-radius:2px;}
-.prog-bar-bg{background:var(--bg2);height:4px;border-radius:3px;margin-bottom:8px;}
-.prog-bar{height:4px;background:-webkit-linear-gradient(left,var(--red),var(--amber));background:linear-gradient(to right,var(--red),var(--amber));border-radius:3px;}
-.prog-desc{font-size:12px;color:var(--muted);line-height:1.7;}
-
-/* ── NUTRITION ── */
-.plate-box{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:22px;margin-bottom:18px;}
-.plate-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;color:var(--black);margin-bottom:4px;}
-.plate-sub{font-size:12px;color:var(--muted);margin-bottom:16px;}
-.plate-row{display:-webkit-flex;display:flex;gap:8px;-webkit-flex-wrap:wrap;flex-wrap:wrap;}
-.plate-sec{border-radius:4px;padding:14px 12px;text-align:center;-webkit-flex:1 1 90px;flex:1 1 90px;}
-.ps-veg{background:#e8f5e9;border:1px solid #c8e6c9;}
-.ps-pro{background:#e3f2fd;border:1px solid #bbdefb;}
-.ps-carb{background:#fff8e1;border:1px solid #ffe082;}
-.plate-pct{font-family:'Bebas Neue',sans-serif;font-size:38px;line-height:1;}
-.ps-veg .plate-pct{color:#2a6e45;}
-.ps-pro .plate-pct{color:#1565c0;}
-.ps-carb .plate-pct{color:#c87d10;}
-.plate-name{font-size:11px;font-weight:700;margin-top:3px;color:var(--black);}
-.plate-ex{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.4;}
-
-.meal-card{background:var(--card);border:1px solid var(--border);border-radius:4px;margin-bottom:10px;overflow:hidden;}
-.meal-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:12px;padding:13px 16px;background:var(--bg2);border-bottom:1px solid var(--border);}
-.meal-time{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--amber);min-width:50px;}
-.meal-label{font-weight:700;font-size:14px;color:var(--black);}
-.meal-sub{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:1px;}
-.meal-body{padding:13px 16px;}
-.opts{display:-webkit-flex;display:flex;gap:8px;-webkit-flex-wrap:wrap;flex-wrap:wrap;}
-.opt{background:var(--bg);border:1px solid var(--border);border-radius:3px;padding:11px 13px;-webkit-flex:1 1 180px;flex:1 1 180px;}
-.opt-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--red);margin-bottom:6px;}
-.opt ul{list-style:none;}
-.opt ul li{font-size:13px;padding:3px 0;display:-webkit-flex;display:flex;gap:6px;-webkit-align-items:baseline;align-items:baseline;}
-.opt ul li::before{content:'·';color:var(--amber);font-weight:700;-webkit-flex-shrink:0;flex-shrink:0;}
-
-.rules{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:9px;margin-top:14px;}
-.rule{display:-webkit-flex;display:flex;gap:12px;-webkit-align-items:flex-start;align-items:flex-start;padding:12px 15px;background:var(--card);border:1px solid var(--border);border-radius:4px;}
-.rule-icon{font-size:18px;-webkit-flex-shrink:0;flex-shrink:0;line-height:1.3;}
-.rule-text strong{display:block;font-weight:700;font-size:14px;color:var(--black);margin-bottom:2px;}
-.rule-text span{font-size:12px;color:var(--muted);line-height:1.6;}
-
-/* ── PHASES ── */
-.phases{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:10px;margin-bottom:22px;}
-.phase{display:-webkit-flex;display:flex;gap:14px;-webkit-align-items:flex-start;align-items:flex-start;padding:16px 18px;background:var(--card);border:1px solid var(--border);border-radius:4px;}
-.phase-num{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--red);line-height:1;min-width:30px;}
-.phase-content strong{display:block;font-weight:700;color:var(--black);margin-bottom:3px;}
-.phase-content span{font-size:12px;color:var(--muted);line-height:1.7;}
-
-/* ── COMPARE TABLE ── */
-.compare{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px;}
-.compare th{background:var(--black);color:#f0ede8;padding:10px 14px;text-align:left;font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:700;}
-.compare td{padding:11px 14px;border-bottom:1px solid var(--bg2);vertical-align:top;}
-.compare tr:last-child td{border-bottom:none;}
-.compare tr:nth-child(even) td{background:var(--bg);}
-.c-yes{color:var(--green);font-weight:700;}
-.c-no{color:var(--red);font-weight:700;}
-.c-mid{color:var(--amber);font-weight:700;}
-
-/* ── SAFE AREA (iPhone / iPad) ── */
-body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
-.card{scroll-margin-top:64px;}
-.wday.active-rec{background:#3d6b52;color:#fff;}
-/* ── HOY / TRACKER ── */
-.today{background:var(--black);color:#f0ede8;border-radius:6px;padding:22px 20px;margin-bottom:16px;}
-.today-meta{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--amber);font-weight:700;}
-.today-name{font-family:'Bebas Neue',sans-serif;font-size:42px;line-height:1;margin:8px 0 6px;letter-spacing:1px;}
-.today-desc{font-size:13px;color:#aaa;line-height:1.6;}
-.today-btn{display:inline-block;margin-top:14px;background:var(--red);color:#fff;border:0;border-radius:4px;padding:11px 16px;font:700 13px 'DM Sans',sans-serif;cursor:pointer;}
-.checks{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
-.chk{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:4px;padding:13px 15px;cursor:pointer;font-size:14px;font-weight:600;}
-.chk input{width:22px;height:22px;accent-color:var(--green);flex-shrink:0;}
-.chk small{display:block;font-weight:400;font-size:11px;color:var(--muted);}
-.chk.done{background:#f0f7f3;border-color:#bcd9c7;}
-.wstrip{display:flex;gap:6px;margin-bottom:6px;}
-.wcell{flex:1;text-align:center;border-radius:4px;padding:8px 2px;background:var(--bg2);font-size:10px;font-weight:700;color:var(--muted);}
-.wcell b{display:block;font-size:13px;color:var(--ink);margin-top:2px;}
-.wcell.is-today{outline:2px solid var(--red);}
-.wcell.full{background:var(--green);color:#dfeee5;}
-.wcell.full b{color:#fff;}
-.wcell.part{background:#e9dcc0;}
-.logf{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;background:var(--card);border:1px solid var(--border);border-radius:4px;padding:14px;}
-.logf label{flex:1 1 90px;font-size:11px;color:var(--muted);font-weight:600;}
-.logf input{display:block;width:100%;margin-top:4px;padding:9px;border:1px solid var(--border);border-radius:3px;font:16px 'DM Sans',sans-serif;background:var(--bg);}
-.logf button{flex:1 1 100%;background:var(--black);color:#fff;border:0;border-radius:4px;padding:11px;font:700 13px 'DM Sans',sans-serif;cursor:pointer;}
-.loglist td{font-size:13px;}
-.smallbtn{background:none;border:0;color:var(--muted);text-decoration:underline;font:12px 'DM Sans',sans-serif;cursor:pointer;padding:0;margin-top:10px;}
-.startrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:18px;}
-.startrow input{padding:7px;border:1px solid var(--border);border-radius:3px;font:15px 'DM Sans',sans-serif;background:var(--white);}
-
-/* RESPONSIVE */
-@media(max-width:680px){
-  .hero{padding:36px 18px 32px;}
-  .hero::after{font-size:78px;}
-  .section{padding:24px 18px 80px;}
-  .tab{padding:12px 14px;font-size:10px;letter-spacing:1px;}
-}
-
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:16px 0}.toolbar label{display:grid;gap:5px;flex:1;min-width:130px}button,select,input{font:inherit}button,select{min-height:44px}button{cursor:pointer}select,input{max-width:100%;padding:9px;border:1px solid var(--border);border-radius:6px;background:white;color:var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px}.panel{background:white;border:1px solid var(--border);border-radius:10px;padding:20px;margin:14px 0}.panel p{margin:10px 0}.actions{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.actions button,.action{border:1px solid var(--border);padding:9px 14px;border-radius:6px;background:white;color:var(--ink)}.primary{background:var(--black)!important;color:white!important}.exercise{border-top:1px solid var(--border);padding:16px 0}.exercise h3{font-size:17px}.exercise small,.muted{color:var(--muted)}.sets{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.sets label{background:var(--bg);padding:8px;border-radius:6px}.sets input[type=number]{width:70px}.sets input[type=checkbox]{width:20px;height:20px;vertical-align:middle}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}.metric{background:var(--bg2);padding:15px;border-radius:8px}.metric b{display:block;font-size:22px}.timerbar{position:sticky;bottom:10px;background:var(--black);color:white;padding:12px;border-radius:8px;z-index:4;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.timerbar output{font-size:24px;font-variant-numeric:tabular-nums}.timerbar button{padding:5px 12px}.notice{padding:12px;background:#fff1cd;border-radius:6px;margin:10px 0}details{border:1px solid var(--border);background:white;border-radius:8px;padding:15px;margin:12px 0}summary{cursor:pointer;font-weight:700;min-height:30px}details p{margin:12px 0}#status{min-height:26px;color:var(--green)}progress{width:100%;height:18px;accent-color:var(--green)}.section a{color:var(--red)}.chart{width:100%;height:auto;display:block}#wstrip{overflow-x:auto}.wcell{min-width:42px}.logf input{width:100%}@media(max-width:500px){.panel{padding:14px}.toolbar{gap:8px}.section{padding-left:16px;padding-right:16px}.sets label{font-size:13px}.hero-pills{gap:6px}}
+:root{--bg:#f0ede8;--bg2:#e5e0d8;--card:#fff;--ink:#1e1e1e;--muted:#6b635b;--border:#d5cfc6;--black:#141414;--red:#c03518;--amber:#c87d10;--green:#2a6e45;--greenbg:#eaf4ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 'DM Sans',system-ui,sans-serif;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hero{background:var(--black);color:#f0ede8;padding:calc(28px + env(safe-area-inset-top)) 20px 26px;position:relative;overflow:hidden}
+.hero::after{content:'180';position:absolute;right:-10px;bottom:-40px;font:200px/1 'Bebas Neue',Impact,'Arial Narrow',sans-serif;color:#1f1f1f;pointer-events:none}
+.hero-in{max-width:760px;margin:0 auto;position:relative;z-index:1}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--amber);font-weight:700}
+h1{font:64px/.9 'Bebas Neue',Impact,'Arial Narrow',sans-serif;letter-spacing:1px;margin:10px 0 8px}
+h1 em{font-style:normal;color:var(--red)}
+.hero p{color:#aaa;font-size:14px;max-width:520px}
+nav{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:1 0 auto;border:0;background:none;padding:15px 16px;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border-bottom:3px solid transparent}
+nav button.on{color:var(--red);border-bottom-color:var(--red)}
+main{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+section{display:none}section.on{display:block}
+h2{font:40px/1 'Bebas Neue',Impact,'Arial Narrow',sans-serif;letter-spacing:1px;margin-bottom:6px}
+h3{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--amber);font-weight:700;margin:26px 0 10px}
+.lead{color:var(--muted);margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:10px}
+.banner{border-radius:8px;padding:13px 15px;margin-bottom:12px;font-size:14px}
+.banner.amber{background:#fbf3e4;border-left:4px solid var(--amber)}
+.banner.green{background:var(--greenbg);border-left:4px solid var(--green)}
+.banner.red{background:#fbeeea;border-left:4px solid var(--red)}
+.banner button{margin-top:8px}
+/* hoy */
+.today{background:var(--black);color:#f0ede8;border-radius:10px;padding:20px 18px;margin-bottom:12px}
+.today .kicker{font-size:10px}
+.today-name{font:46px/1 'Bebas Neue',Impact,'Arial Narrow',sans-serif;letter-spacing:1px;margin:6px 0 4px}
+.today-sub{color:#aaa;font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid #3a3a3a;background:transparent;color:#ccc;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;min-height:34px}
+.chip.on{background:#f0ede8;color:var(--black);border-color:#f0ede8}
+.chips.light .chip{border-color:var(--border);color:var(--muted)}
+.chips.light .chip.on{background:var(--black);color:#fff;border-color:var(--black)}
+.warm{font-size:13px;color:var(--muted);margin:4px 0 10px}
+.ex{background:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;overflow:hidden}
+.ex-head{display:flex;align-items:center;gap:12px;padding:13px 14px;width:100%;border:0;background:none;text-align:left}
+.ex-n{font:26px/1 'Bebas Neue',Impact,'Arial Narrow',sans-serif;color:var(--red);width:22px;flex-shrink:0}
+.ex-t{flex:1}
+.ex-t b{display:block;font-size:15px;line-height:1.3}
+.ex-t span{font-size:12px;color:var(--muted)}
+.ex-r{font-weight:700;font-size:13px;background:var(--bg2);border-radius:4px;padding:4px 8px;white-space:nowrap}
+.ex-body{display:none;padding:0 14px 14px 48px;font-size:13px;color:var(--muted)}
+.ex.open .ex-body{display:block}
+.ex-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{border:1px solid var(--border);background:var(--bg);color:var(--ink);border-radius:6px;padding:9px 12px;font-size:13px;font-weight:600;min-height:40px}
+.btn.yt{color:var(--red);border-color:#e8c9c0;background:#fdf5f3;text-decoration:none;display:inline-flex;align-items:center}
+.big{display:block;width:100%;border:0;border-radius:8px;padding:16px;font-size:16px;font-weight:700;margin-top:12px;min-height:54px}
+.big.red{background:var(--red);color:#fff}
+.big.dark{background:var(--black);color:#fff}
+.big.done{background:var(--green);color:#fff}
+.big.ghost{background:var(--card);color:var(--ink);border:1px solid var(--border)}
+.feel{display:flex;gap:8px;margin-top:10px}
+.feel button{flex:1;border:1px solid var(--border);background:var(--card);border-radius:8px;padding:11px 4px;font-size:13px;font-weight:600;min-height:46px}
+.feel button.on{background:var(--black);color:#fff;border-color:var(--black)}
+.muted{color:var(--muted);font-size:13px}
+.week{display:flex;gap:5px}
+.wd{flex:1;text-align:center;border-radius:6px;padding:8px 2px;background:var(--bg2);font-size:10px;font-weight:700;color:var(--muted)}
+.wd b{display:block;font-size:14px;color:var(--ink);margin-top:2px}
+.wd.today-c{outline:2px solid var(--red)}
+.wd.s{background:var(--green);color:#cfe6d7}.wd.s b{color:#fff}
+.wd.w{background:#e9dcc0}
+.count{font:32px/1 'Bebas Neue',Impact,'Arial Narrow',sans-serif;margin:10px 0 2px}
+.timer{display:flex;align-items:center;gap:10px;margin-top:10px}
+.timer b{font:28px/1 'Bebas Neue',Impact,'Arial Narrow',sans-serif;min-width:56px}
+/* plan */
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:9px 6px;border-bottom:1px solid var(--bg2);text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.ses-title{font:28px/1 'Bebas Neue',Impact,'Arial Narrow',sans-serif;letter-spacing:.5px;margin-bottom:6px}
+ul.clean{list-style:none}
+ul.clean li{padding:7px 0;border-bottom:1px solid var(--bg2);font-size:14px}
+ul.clean li:last-child{border:0}
+.rule{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--bg2)}
+.rule:last-child{border:0}
+.rule i{font-style:normal;font-size:20px;width:26px;flex-shrink:0}
+.rule b{display:block}
+.rule span{color:var(--muted);font-size:13px}
+/* progreso */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 10px}
+.stat small{display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.stat b{font:30px/1.1 'Bebas Neue',Impact,'Arial Narrow',sans-serif}
+.form{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.form label{flex:1 1 120px;font-size:12px;color:var(--muted);font-weight:600}
+.form input{display:block;width:100%;margin-top:4px;padding:11px;border:1px solid var(--border);border-radius:6px;font:16px 'DM Sans',sans-serif;background:var(--bg)}
+.bar{height:10px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.bar div{height:100%;background:var(--green)}
+svg.chart{width:100%;height:180px;display:block}
+details summary{cursor:pointer;font-weight:600;font-size:14px;padding:4px 0}
+details[open] summary{margin-bottom:8px}
+.status{font-size:13px;color:var(--green);min-height:18px;margin-top:6px}
+@media(min-width:700px){h1{font-size:88px}}
 </style>
 </head>
 <body>
+<header class="hero"><div class="hero-in">
+  <div class="kicker">Proyecto 180</div>
+  <h1>ABRE.<br><em>ENTRENA.</em><br>LISTO.</h1>
+  <p>Tres sesiones a la semana de cuerpo completo. La app decide qué toca, tú solo eliges si tienes 10, 20 o 30 minutos.</p>
+</div></header>
 
-<div class="hero"><div class="hero-label">Proyecto 180 · 12 semanas para construir hábitos</div><h1>FUERZA<br><em>A TU</em><br>RITMO</h1><p class="hero-sub">Entrena en casa o en el gimnasio y aprovecha el fútbol de los chicos para caminar. Tres sesiones base, descanso flexible y progreso sin prisas.</p><div class="hero-pills"><div class="hpill"><strong>3</strong> sesiones base</div><div class="hpill"><strong>10–30</strong> min disponibles</div><div class="hpill"><strong>180 lb</strong> objetivo a largo plazo</div></div></div><div class="tabs-wrap"><nav class="tabs" aria-label="Secciones"><a class="tab active" href="#hoy" data-tab="hoy">Hoy</a><a class="tab " href="#semana" data-tab="semana">Semana</a><a class="tab " href="#rutina" data-tab="rutina">Rutinas</a><a class="tab " href="#progresion" data-tab="progresion">Progreso</a><a class="tab " href="#zona2" data-tab="zona2">Caminatas</a><a class="tab " href="#nutricion" data-tab="nutricion">Nutrición</a><a class="tab " href="#salud" data-tab="salud">Salud</a><a class="tab " href="#vsGym" data-tab="vsGym">Casa / Gym</a></nav></div><div id="status" role="status" aria-live="polite" style="max-width:960px;margin:10px auto;padding:0 18px"></div><section id="tab-hoy" class="section active"><h2 class="sec-title">HOY</h2><div class="startrow"><label>Inicio del plan <input type="date" id="startDate"></label></div><div class="today"><div class="today-meta" id="tMeta"></div><div class="today-name" id="tName"></div><div class="today-desc" id="tDesc"></div></div><div class="toolbar"><label>Sesión de hoy<select id="session"><option value="A">A · Fuerza completa</option><option value="B">B · Fuerza completa</option><option value="C">C · Fuerza completa</option><option value="Z">Caminata / recuperación</option></select></label><label>Tiempo disponible<select id="duration"><option value="10">10 min · versión corta</option><option value="20">20 min · base</option><option value="30">30 min · ampliada</option></select></label></div><p class="muted">Puedes mover una sesión a hoy sin borrar el historial. Deja un día sin fuerza entre sesiones completas. Los tiempos son orientativos: si se acaba el tiempo, guarda lo realizado.</p><div id="workout" class="panel"></div><div class="timerbar"><span>Descanso</span><output id="timer" role="timer">01:00</output><button id="timer60">60 s</button><button id="timer90">90 s</button><button id="timerPause">Pausar</button><button id="timerStop">Reiniciar</button></div><div class="sdiv">Checklist del día</div><div class="checks" id="checks"></div><div class="sdiv">Esta semana</div><div id="weekSummary"></div><div class="wstrip" id="wstrip"></div><p class="muted">Verde: sesión o caminata registrada. Beige: otros hábitos. No necesitas completar todo para que el día cuente.</p><details><summary>Copia de seguridad y dispositivos</summary><p>Los datos se guardan en este navegador. Exporta una copia antes de cambiar de dispositivo, borrar datos del navegador o actualizar la página. En el otro dispositivo, importa esa copia. La importación combina fechas distintas y sustituye las coincidentes por las del archivo; no hay sincronización automática.</p><div class="actions"><button id="exportData">Exportar registros</button><button id="importData">Importar copia</button></div><input type="file" id="importFile" accept="application/json,.json" hidden></details><details><summary>Borrar registros de este navegador</summary><button id="resetAll" class="smallbtn">Borrar todos mis registros</button></details></section><section id="tab-semana" class="section "><h2 class="sec-title">TU SEMANA</h2><p class="sec-desc">Una estructura flexible: tres días de fuerza de cuerpo completo y caminatas que caben en tu agenda.</p><div class="panel"><table><thead><tr><th>Día</th><th>Propuesta</th></tr></thead><tbody><tr><td>Lunes</td><td>A · Fuerza completa</td></tr><tr><td>Martes</td><td>Caminata o descanso</td></tr><tr><td>Miércoles</td><td>B · Fuerza completa</td></tr><tr><td>Jueves</td><td>Caminata durante el fútbol</td></tr><tr><td>Viernes</td><td>C · Fuerza completa</td></tr><tr><td>Sábado</td><td>Caminata opcional o movilidad</td></tr><tr><td>Domingo</td><td>Descanso o paseo familiar</td></tr></tbody></table></div><details open><summary>Cómo ajustar una semana ocupada</summary><p>Si no puedes el lunes, mueve A al martes y deja recuperación antes de B. No acumules sesiones para compensar. Dos sesiones en una semana difícil siguen sumando; retoma la siguiente sin castigo.</p><p>Los extras son paseos o movilidad, no más circuitos intensos. El core ya está incluido en las sesiones; hacerlo por la mañana es opcional.</p></details><div class="tip">Empieza por una cantidad que toleres. La meta general es acumular al menos 150 minutos semanales de actividad moderada y fortalecer los principales grupos musculares al menos dos días. Puedes llegar gradualmente.</div></section><section id="tab-rutina" class="section "><h2 class="sec-title">RUTINAS</h2><p class="sec-desc">A, B y C trabajan el cuerpo completo con distintos movimientos. Elige variantes cómodas. El registro de series se hace en «Hoy».</p><div class="panel"><h3>Antes de cada sesión · 2–5 minutos</h3><p>Marcha suave, círculos de hombros, movilidad cómoda de caderas y 4–6 repeticiones fáciles de los primeros ejercicios. En la sesión corta usa unos 2 minutos; en las otras, 3–5.</p><p>Haz cada movimiento con control y sin dolor. Descansa 45–90 segundos entre series o ejercicios, o más si lo necesitas. Termina con margen para unas dos repeticiones más; no busques el fallo.</p></div><div id="routineLibrary"></div><div class="tip">Sin una carga o un anclaje adecuado, el trabajo de espalda queda limitado. La alternativa de movilidad no equivale a un remo. Aprovecha el remo en máquina cuando puedas ir al gimnasio; no uses manijas, puertas o mesas como anclajes improvisados.</div></section><section id="tab-progresion" class="section "><h2 class="sec-title">TU PROGRESO</h2><div class="toolbar"><label>Unidad de peso<select id="unit"><option value="lb">Libras (lb)</option><option value="kg">Kilogramos (kg)</option></select></label></div><div id="metrics" class="metrics"></div><progress id="goalProgress" max="100" value="0" aria-label="Avance desde el primer peso registrado hacia 180 libras"></progress><p id="goalText" class="muted"></p><div id="weightChart"></div><div class="sdiv">Registro de medidas</div><p class="muted">Pésate en condiciones similares. Si haces varias mediciones, mira la tendencia; una variación diaria no define el progreso. La cintura puede registrarse cada 2–4 semanas. Compara flexiones usando la misma variante.</p><div class="logf"><label>Fecha<input type="date" id="logDate"></label><label id="weightLabel">Peso<input type="number" inputmode="decimal" min="1" step="0.1" id="lgPeso"></label><label>Cintura (cm)<input type="number" inputmode="decimal" min="1" step="0.1" id="lgCint"></label><label>Flexiones técnicas<input type="number" inputmode="numeric" min="0" step="1" id="lgPush"></label><button id="lgSave">Guardar registro</button></div><label>Variante de flexión usada <input id="pushVariant" maxlength="80" placeholder="Ej.: inclinada en encimera"></label><div style="overflow-x:auto"><table class="compare"><thead><tr><th>Fecha</th><th id="weightHeader">Peso</th><th>Cintura</th><th>Flexiones / variante</th></tr></thead><tbody id="logBody"></tbody></table></div><details open><summary>Progresar por capacidad, no por calendario</summary><p><strong>Semanas 1–4:</strong> aprende movimientos y empieza con 1–2 series según tolerancia. La opción de 10 minutos es válida. En semana 4 reduce volumen si notas fatiga.</p><p><strong>Semanas 5–8:</strong> mantén o aumenta repeticiones dentro del rango. Cuando completes el extremo alto con buena técnica y unas dos repeticiones en reserva durante dos sesiones, prueba una variante un poco más difícil. No cambies todo a la vez.</p><p><strong>Semanas 9–12:</strong> consolida. Puedes añadir una tercera serie si tienes tiempo y recuperas bien; no son necesarias superseries ni flexiones avanzadas. En semana 8 o cuando acumules fatiga, reduce una serie.</p><p>Ejemplo: pared → apoyo alto estable → apoyo más bajo → suelo. Puedes repetir una fase tantas semanas como necesites.</p></details><details><summary>Qué significa la meta de 180 lb</summary><p>180 lb equivalen a unos 81,6 kg. Es una referencia a largo plazo, no una promesa de 12 semanas. Observa también cintura, fuerza, energía y constancia. Si la tendencia no cambia durante varias semanas, revisa porciones y actividad sin hacer recortes bruscos.</p></details></section><section id="tab-zona2" class="section "><h2 class="sec-title">CAMINATAS</h2><div class="panel"><h3>Un ritmo que puedas sostener</h3><p>Camina a un paso que te permita hablar, pero no cantar con comodidad: es una referencia práctica de intensidad moderada. No es una medición exacta de tu «Zona 2» fisiológica.</p><p>Si vienes de poca actividad, empieza con 5–10 minutos y aumenta según tolerancia. Puedes dividirlos en bloques. Acumular unos 150 minutos semanales es la meta inicial de referencia, no una obligación desde el primer día.</p><p>Durante el fútbol de los chicos: aprovecha una parte del entrenamiento para caminar alrededor del campo. Con calor, busca sombra, lleva agua y baja el ritmo si hace falta.</p></div><details><summary>Apple Watch y pasos</summary><p>Puedes registrar una caminata al aire libre y mirar duración y sensaciones. No necesitas perseguir un pulso universal. Los pasos ayudan a observar tu movimiento diario: empieza desde tu promedio y aumenta gradualmente, sin convertir 7.000 en un mínimo obligatorio.</p></details><div class="tip">Caminar ayuda a la salud y al control del peso. Usar más grasa como combustible durante una actividad no significa perder más grasa corporal a largo plazo. No podemos elegir perder grasa solo del abdomen.</div></section><section id="tab-nutricion" class="section "><h2 class="sec-title">NUTRICIÓN REAL</h2><p class="sec-desc">Porciones sostenibles y comidas que encajen con tu familia. No necesitas prohibir el arroz de noche.</p><div class="panel"><h3>Método del plato</h3><div class="plate-row"><div class="plate-sec ps-veg"><div class="plate-pct">½</div>Vegetales</div><div class="plate-sec ps-pro"><div class="plate-pct">¼</div>Proteína</div><div class="plate-sec ps-carb"><div class="plate-pct">¼</div>Arroz, yuca, ñame u otro carbohidrato</div></div><p>Es un punto de partida, no una cantidad exacta de calorías. Considera también aceites, salsas, bebidas y segundas porciones. Ajusta según hambre, actividad y tendencia de varias semanas.</p></div><details open><summary>Una estructura práctica</summary><p><strong>Desayuno:</strong> huevos o yogur griego, fruta y una porción que te satisfaga. Tres huevos o un yogur no aportan por sí solos 40–50 g de proteína.</p><p><strong>Almuerzo:</strong> pollo, pescado, carne magra o legumbres, vegetales y una porción de arroz o tubérculo. En restaurante, pide salsas aparte y agua si te resulta fácil.</p><p><strong>Cena:</strong> la misma comida de la familia, ajustando porciones. Puedes incluir carbohidratos; el conjunto del día importa más que prohibirlos por horario.</p></details><details><summary>Proteína, agua, alcohol y sueño</summary><p><strong>Proteína:</strong> inclúyela en las comidas. El objetivo anterior de unos 150 g/día es orientativo, no un requisito universal. La proteína y la fuerza ayudan a preservar músculo durante la pérdida de peso. Si tienes enfermedad renal o una indicación dietética, individualiza la cantidad con tu profesional.</p><p><strong>Agua:</strong> bebe regularmente y ajusta al calor y al sudor. Si tienes una restricción de líquidos, sigue esa indicación.</p><p><strong>Alcohol:</strong> reducirlo puede facilitar controlar calorías y dormir mejor; no hace falta atribuirle un bloqueo fijo de quema de grasa.</p><p><strong>Sueño:</strong> busca un horario regular y suficiente descanso. Dormir poco puede dificultar el control del apetito y la recuperación, pero no vuelve imposible perder grasa.</p></details><div class="tip">El déficit energético sostenido favorece perder peso. Puedes empezar con el plato y el registro de hábitos; contar calorías es una herramienta opcional, no una condición para avanzar.</div></section><section id="tab-salud" class="section "><h2 class="sec-title">SALUD</h2><div class="panel"><h3>Empieza de forma gradual</h3><p>La edad por sí sola no exige una batería de pruebas para caminar suavemente. Si tienes síntomas, enfermedad cardiovascular, metabólica o renal conocida, o dudas sobre tus medicamentos, consulta cómo adaptar el ejercicio. El médico decide qué exámenes están indicados; un electrocardiograma no es un requisito universal.</p><p>Molestia muscular leve después de una actividad nueva puede ocurrir. Dolor punzante, articular o que empeora merece parar ese movimiento y revisar. No necesitas sentir dolor para progresar.</p><p>Si duermes mal, estás enfermo o acumulas fatiga, reduce series o descansa. No hay obligación de «nunca cero».</p></div><div class="tip-red"><strong>Interrumpe el ejercicio y busca atención</strong> ante dolor u opresión en el pecho, desmayo, falta de aire desproporcionada o palpitaciones acompañadas de malestar.</div><details><summary>Fuentes y alcance</summary><p>Guía personal orientativa; no sustituye una valoración individual. Contenido revisado el 30 de octubre de 2026.</p><p><a href="https://www.cdc.gov/physical-activity-basics/guidelines/adults.html" target="_blank" rel="noopener">CDC · Actividad física en adultos</a><br><a href="https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html" target="_blank" rel="noopener">CDC · Intensidad y prueba del habla</a><br><a href="https://www.niddk.nih.gov/health-information/weight-management/myths-nutrition-physical-activity" target="_blank" rel="noopener">NIDDK · Mitos sobre nutrición y ejercicio</a><br><a href="https://medlineplus.gov/ency/patientinstructions/000895.htm" target="_blank" rel="noopener">MedlinePlus · Mitos sobre alimentación</a></p><p>Las sesiones, variantes y tiempos son una propuesta práctica; las fuentes respaldan las recomendaciones generales, no validan este programa personalizado.</p></details></section><section id="tab-vsGym" class="section "><h2 class="sec-title">CASA / GYM</h2><div class="panel"><h3>Elige según tu día</h3><p><strong>En casa:</strong> menos desplazamiento y variantes de peso corporal. Usa pared o apoyos estables cuando corresponda.</p><p><strong>En el gimnasio:</strong> puedes ajustar mejor la resistencia, especialmente para espalda y piernas. Una sesión de fuerza allí puede sustituir la de casa, no sumarse como obligación.</p><p><strong>Con poco tiempo:</strong> usa la versión corta o camina. Descansar también es una decisión válida.</p><p>Ambas opciones pueden desarrollar fuerza. El resultado depende de constancia, esfuerzo adecuado, progresión y recuperación; no existe un límite fijo de meses para la calistenia.</p></div></section>
+<nav id="nav">
+  <button data-t="hoy" class="on">Hoy</button>
+  <button data-t="plan">Plan</button>
+  <button data-t="progreso">Progreso</button>
+  <button data-t="comida">Comida</button>
+  <button data-t="salud">Salud</button>
+</nav>
+
+<main>
+<!-- HOY -->
+<section id="s-hoy" class="on">
+  <div id="decBanner"></div>
+  <div id="hint"></div>
+  <div class="today">
+    <div class="kicker" id="tKick"></div>
+    <div class="today-name" id="tName"></div>
+    <div class="today-sub" id="tSub"></div>
+    <div class="chips" id="timeChips"></div>
+    <div class="chips" id="equipChips"></div>
+  </div>
+  <div id="exList"></div>
+  <div class="timer"><button class="btn" id="restBtn">Descanso 60 s</button><b id="restT"></b></div>
+  <button class="big red" id="doneBtn"></button>
+  <div id="feelBox"></div>
+  <button class="big ghost" id="walkBtn"></button>
+  <h3>Esta semana</h3>
+  <div class="week" id="week"></div>
+  <p class="muted" style="margin-top:8px" id="weekTxt"></p>
+</section>
+
+<!-- PLAN -->
+<section id="s-plan">
+  <h2>El plan</h2>
+  <p class="lead">Tres sesiones de cuerpo completo, siempre en el mismo orden: A, B, C. Si un día no puedes, no pasa nada: la próxima vez que abras la app te muestra la que sigue. Lo ideal es dejar un día entre sesiones.</p>
+  <div class="card">
+    <table><tbody>
+      <tr><td><b>Lunes</b></td><td>Sesión de fuerza</td></tr>
+      <tr><td><b>Martes</b></td><td>Caminata o descanso</td></tr>
+      <tr><td><b>Miércoles</b></td><td>Sesión de fuerza</td></tr>
+      <tr><td><b>Jueves</b></td><td>Caminata alrededor de la cancha en el fútbol de los chicos</td></tr>
+      <tr><td><b>Viernes</b></td><td>Sesión de fuerza</td></tr>
+      <tr><td><b>Fin de semana</b></td><td>Caminata, paseo o descanso. En diciembre, sesión extra opcional</td></tr>
+    </tbody></table>
+  </div>
+  <h3>Tu equipo</h3>
+  <p class="muted" style="margin-bottom:8px">Los ejercicios se ajustan a lo que tengas a mano. Si no eliges nada, todo es en casa sin equipo.</p>
+  <div class="chips light" id="planEquip"></div>
+  <h3>Las tres sesiones</h3>
+  <div id="planSessions"></div>
+  <h3>Cómo subir de nivel</h3>
+  <div class="card">
+    <div class="rule"><i>1</i><div><b>Empieza en nivel 1</b><span>Las primeras 2 semanas usa la opción de 10 o 20 minutos. Aprende el movimiento antes de cargarlo.</span></div></div>
+    <div class="rule"><i>2</i><div><b>Llega al tope del rango</b><span>Cuando hagas el número alto de repeticiones con buena técnica y te sobren unas 2, marca la sesión como "Fácil".</span></div></div>
+    <div class="rule"><i>3</i><div><b>La app te propone subir</b><span>Con dos sesiones "Fácil" seguidas te sugiere pasar al siguiente nivel. Con dos "Duro" seguidas, te sugiere bajar. Con bandas, mancuernas o gym, subir significa más resistencia o peso.</span></div></div>
+    <div class="rule"><i>4</i><div><b>Un ejercicio a la vez</b><span>Si solo uno te queda fácil o difícil, ábrelo y usa "Más fácil" o "Más difícil" solo para ese.</span></div></div>
+  </div>
+  <h3>Calentamiento (3 minutos)</h3>
+  <div class="card"><p>Marcha en el lugar 1 minuto, círculos de brazos y de cadera, y 5 repeticiones fáciles del primer ejercicio. Entre ejercicios descansa 60 a 90 segundos.</p></div>
+</section>
+
+<!-- PROGRESO -->
+<section id="s-progreso">
+  <h2>Progreso</h2>
+  <p class="lead">Pésate una vez por semana, mismo día y en ayunas. Lo que importa es la tendencia, no el número de un día.</p>
+  <div class="chips light" id="unitChips" style="margin-bottom:12px"></div>
+  <div class="stats">
+    <div class="stat"><small>Último</small><b id="stLast">—</b></div>
+    <div class="stat"><small>Cambio</small><b id="stDelta">—</b></div>
+    <div class="stat"><small>Faltan</small><b id="stLeft">—</b></div>
+  </div>
+  <div class="card">
+    <div class="muted" id="barTxt">Meta: 180 lb</div>
+    <div class="bar"><div id="bar" style="width:0"></div></div>
+    <svg class="chart" id="chart" viewBox="0 0 320 180" preserveAspectRatio="none"></svg>
+  </div>
+  <div class="card">
+    <div class="form">
+      <label><span id="wLabel">Peso</span><input type="number" inputmode="decimal" step="0.1" id="inW"></label>
+      <label>Cintura (cm, opcional)<input type="number" inputmode="decimal" step="0.5" id="inC"></label>
+    </div>
+    <button class="big dark" id="saveW">Guardar peso de hoy</button>
+    <div class="status" id="wStatus"></div>
+  </div>
+  <div class="card" id="recent"></div>
+  <details class="card">
+    <summary>Copia de seguridad entre iPad y celular</summary>
+    <p class="muted">Cada dispositivo guarda sus propios datos. Para pasar tus registros de uno a otro, exporta aquí y luego importa el archivo en el otro.</p>
+    <div class="ex-actions">
+      <button class="btn" id="exportBtn">Exportar</button>
+      <button class="btn" id="importBtn">Importar</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button class="btn" id="resetBtn" style="margin-left:auto;color:var(--red)">Borrar todo</button>
+    </div>
+    <div class="status" id="bkStatus"></div>
+  </details>
+</section>
+
+<!-- COMIDA -->
+<section id="s-comida">
+  <h2>Comida</h2>
+  <p class="lead">Para bajar de peso la comida pesa más que el ejercicio. No hace falta contar calorías: con estas reglas y la báscula semanal sabes si vas bien.</p>
+  <div class="card">
+    <div class="rule"><i>🍽️</i><div><b>Método del plato</b><span>Mitad vegetales, un cuarto proteína, un cuarto arroz, yuca, ñame o pasta. Arroz de noche sí; lo que cuenta es la porción del día completo.</span></div></div>
+    <div class="rule"><i>✋</i><div><b>Una palma de proteína en cada comida</b><span>Pollo, pescado, carne magra, huevos, yogur griego o frijoles. Como referencia, unos 140 a 160 g al día. Te llena y protege el músculo mientras bajas.</span></div></div>
+    <div class="rule"><i>💧</i><div><b>Agua antes de cada comida</b><span>Con el calor de Panamá y entrenando, la sed se confunde con hambre.</span></div></div>
+    <div class="rule"><i>🥤</i><div><b>Las calorías líquidas cuentan doble</b><span>Sodas, jugos y cerveza son lo más fácil de recortar sin pasar hambre.</span></div></div>
+  </div>
+  <h3>Cómo saber si vas bien</h3>
+  <div class="card">
+    <table><tbody>
+      <tr><td><b>Bajas 0.5 a 1.5 lb por semana</b></td><td>Vas bien, no cambies nada.</td></tr>
+      <tr><td><b>3 semanas sin moverse</b></td><td>Revisa porciones de carbohidrato en la cena y las bebidas. Un solo ajuste a la vez.</td></tr>
+      <tr><td><b>Más de 2 lb por semana seguido</b></td><td>Estás comiendo muy poco; suma algo de proteína o carbohidrato.</td></tr>
+    </tbody></table>
+  </div>
+  <h3 id="dec">Diciembre</h3>
+  <div class="card">
+    <p style="margin-bottom:10px"><b>La meta de diciembre es llegar a enero igual o un poco mejor, no bajar.</b> Más fiestas pero también más tiempo libre: usa lo segundo para compensar lo primero.</p>
+    <div class="rule"><i>🎄</i><div><b>Disfruta las comidas que importan</b><span>Cena de Navidad y Año Nuevo, sin culpa. Lo que se acumula son los picoteos de todos los días entre una y otra.</span></div></div>
+    <div class="rule"><i>🥩</i><div><b>Proteína primero, un solo plato</b><span>En fiestas sirve la proteína y los vegetales primero. Repetir es lo que más suma.</span></div></div>
+    <div class="rule"><i>🍺</i><div><b>Un vaso de agua entre cada trago</b><span>Baja el total sin tener que decir que no.</span></div></div>
+    <div class="rule"><i>🚶</i><div><b>Usa el tiempo libre</b><span>Una sesión extra a la semana (la app la muestra) y caminatas más largas, sobre todo el día después de una comida grande.</span></div></div>
+    <div class="rule"><i>⚖️</i><div><b>Sigue pesándote</b><span>Aunque suba un poco. Ver el número evita que una semana suelta se convierta en un mes.</span></div></div>
+  </div>
+</section>
+
+<!-- SALUD -->
+<section id="s-salud">
+  <h2>Salud</h2>
+  <div class="card">
+    <div class="rule"><i>🩺</i><div><b>Chequeo anual</b><span>Si no te lo has hecho este año, presión, perfil de lípidos y glucosa te dan una línea base para comparar. Si tomas medicamentos o tienes alguna condición, consulta cómo adaptar el ejercicio.</span></div></div>
+    <div class="rule"><i>😴</i><div><b>Si dormiste mal o estás enfermo</b><span>Haz la versión de 10 minutos o solo camina. El día cuenta igual.</span></div></div>
+    <div class="rule"><i>🦵</i><div><b>Molestia sí, dolor no</b><span>Algo de agujetas al empezar es normal. Dolor punzante o en una articulación: cambia ese ejercicio por la versión más fácil o sáltalo y revísalo.</span></div></div>
+    <div class="rule"><i>👟</i><div><b>Muévete durante el día</b><span>Llamadas caminando, escaleras, estacionar lejos. Suma tanto como la caminata.</span></div></div>
+  </div>
+  <div class="banner red"><b>Para de inmediato</b> y busca atención si sientes dolor u opresión en el pecho, mareo o desmayo, falta de aire fuera de proporción o palpitaciones con malestar.</div>
+  <p class="muted">Guía personal orientativa basada en recomendaciones generales de actividad física (CDC, NHS). No sustituye una valoración médica.</p>
+</section>
+</main>
+
 <script>
 (function(){
 'use strict';
-const $=id=>document.getElementById(id), KEY='plan180', FACTOR=2.2046226218;
-const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&iso(new Date(s+'T12:00:00'))===s;
-const parse=s=>new Date(s+'T12:00:00');
-let today=iso(new Date()),data,storageOK=true,readFailed=false;
-try{data=JSON.parse(localStorage.getItem(KEY)||'{}');if(!data||Array.isArray(data)||typeof data!=='object')throw Error();}catch(e){data={};readFailed=true;}
-data.days=data.days&&typeof data.days==='object'&&!Array.isArray(data.days)?data.days:{};data.log=Array.isArray(data.log)?data.log:[];data.unit=data.unit==='kg'?'kg':'lb';
-if(!validDate(data.start)){let d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);data.start=iso(d);}
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function status(t){$('status').textContent=t;}
-function save(){if(readFailed){status('No se pudo leer el registro anterior. Exporta la copia original antes de guardar o restablecer.');return false;}try{localStorage.setItem(KEY,JSON.stringify(data));storageOK=true;return true;}catch(e){storageOK=false;status('No se pudieron guardar los cambios. Exporta una copia antes de salir.');return false;}}
-function showTab(k){if(!$('tab-'+k))k='hoy';document.querySelectorAll('.tab').forEach(a=>{const yes=a.dataset.tab===k;a.classList.toggle('active',yes);if(yes)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id==='tab-'+k));window.scrollTo(0,0);}
-document.querySelectorAll('.tab').forEach(a=>a.addEventListener('click',()=>showTab(a.dataset.tab)));window.addEventListener('hashchange',()=>showTab(location.hash.slice(1)));window.toggleCard=id=>$(id)?.classList.toggle('open');
-const ex={
- squat:{name:'Sentadilla',range:'6–12 repeticiones',target:8,variants:['Sentarse y levantarse de silla estable','Sentadilla libre','Sentadilla con descenso de 3 segundos'],tip:'Silla contra pared si la usas. Pies apoyados y recorrido cómodo.',video:'Bodyweight Squat'},
- push:{name:'Flexión de pecho',range:'6–12 repeticiones',target:6,variants:['Flexión en pared','Flexión inclinada en apoyo fijo alto','Flexión en suelo'],tip:'Cuerpo alineado, codos en diagonal. Un apoyo más alto reduce la dificultad; evita muebles que se deslicen.',video:'Push-up'},
- row:{name:'Espalda · remo o alternativa',range:'8–12 repeticiones',target:8,variants:['Elevaciones en W tumbado (movilidad, no equivale a remo)','Remo con mochila ligera en buen estado','Remo en máquina del gimnasio'],tip:'Para el remo con mochila: cierre y asas intactos, carga ligera y tronco estable; no uses anclajes domésticos. Si no tienes carga adecuada, usa W y completa el jale en el gimnasio cuando puedas.',video:'remo con mochila tecnica'},
- bridge:{name:'Puente de glúteos',range:'8–15 repeticiones',target:10,variants:['Puente con ambos pies','Puente con pausa de 2 segundos','Puente a una pierna'],tip:'Eleva la cadera sin arquear la zona lumbar.',video:'Glute Bridge'},
- dead:{name:'Dead bug',range:'6–10 por lado',target:6,variants:['Mover un talón por vez','Brazo y pierna opuestos','Extensión más larga controlada'],tip:'Espalda cómoda y estable; reduce el recorrido si la arqueas.',video:'Dead Bug'},
- split:{name:'Sentadilla dividida',range:'6–10 por pierna',target:6,variants:['Zancada estática con apoyo de equilibrio','Zancada estática sin apoyo','Zancada estática con descenso lento'],tip:'Ambos pies en el suelo. Usa pared para equilibrio; no necesitas elevar el pie trasero.',video:'split squat tecnica'},
- hinge:{name:'Bisagra de cadera',range:'8–12 repeticiones',target:8,variants:['Bisagra tocando pared con cadera','Bisagra sin apoyo','Bisagra con mochila ligera'],tip:'Rodillas ligeramente flexionadas, lleva la cadera hacia atrás sin redondear la espalda.',video:'bisagra de cadera sin peso tecnica'},
- bird:{name:'Bird dog',range:'6–10 por lado',target:6,variants:['Extender una pierna','Brazo y pierna opuestos','Pausa de 3 segundos'],tip:'Mantén cadera y tronco estables. Acorta el recorrido si pierdes equilibrio.',video:'Bird Dog'},
- lunge:{name:'Paso atrás / zancada',range:'6–10 por pierna',target:6,variants:['Paso atrás corto con apoyo','Zancada atrás con apoyo','Zancada atrás sin apoyo'],tip:'Desciende solo hasta donde controles y vuelve sin impulso.',video:'Reverse Lunge (Estocada hacia atras)'},
- side:{name:'Plancha lateral',range:'10–25 segundos por lado',target:15,variants:['Rodillas apoyadas','Una pierna extendida','Ambas piernas extendidas'],tip:'Respira sin aguantar el aire. Termina antes de perder la alineación.',video:'Plank lateral'}
-};
-const routines={A:['squat','push','row','bridge','dead'],B:['split','row','push','hinge','bird'],C:['lunge','push','row','bridge','side']};
-const PLAN=['A','Z','B','Z','C','Z','Z'];
-function day(){return data.days[today]||(data.days[today]={});}
-function session(){let d=day();return /^[ABCZ]$/.test(d.session)?d.session:PLAN[(parse(today).getDay()+6)%7];}
-function minutes(){return [10,20,30].includes(+day().duration)?+day().duration:20;}
-function setsCount(){return minutes()===10?1:minutes()===20?2:3;}
-function routineIDs(k,short){const ids=routines[k]||[];return short?ids.slice(0,3):ids;}
-const videos={"Marcha en el lugar con rodillas altas": "https://www.youtube.com/watch?v=BzlXbgcptJQ", "Circulos de hombros hacia adelante y atras": "https://www.youtube.com/watch?v=ndmSvkEdNQQ", "Apertura de pecho (chest opener)": "https://www.youtube.com/watch?v=23HwJIiDVWM", "Rotaciones de muneca": "https://www.youtube.com/watch?v=TG6LePq5auc", "Inchworm": "https://www.youtube.com/watch?v=SCJ9qcNPEOQ", "Push-up con rodillas (muy lento)": "https://www.youtube.com/watch?v=lFR1GWy1Dcs", "Push-up (flexion de pecho)": "https://www.youtube.com/watch?v=IODxDxX7oi4", "Pike Push-up (hombros)": "https://www.youtube.com/watch?v=x7_I5SUAd00", "Dips en silla": "https://www.youtube.com/watch?v=0326dy_-CzM", "Remo invertido bajo mesa (NUEVO)": "https://www.youtube.com/watch?v=6uN0OU4AlHI", "Plank": "https://www.youtube.com/watch?v=yeKv5oX_6GY", "Dead Bug": "https://www.youtube.com/watch?v=g_BYB0R-4Ws", "Plank lateral": "https://www.youtube.com/watch?v=kiVFaQAyZAE", "Marcha con rodillas altas": "https://www.youtube.com/watch?v=BzlXbgcptJQ", "Leg Swings frontales": "https://www.youtube.com/watch?v=difYoBtZi2s", "Leg Swings laterales": "https://www.youtube.com/watch?v=LG1jdykXc8M", "Hip Circle (circulos de cadera)": "https://www.youtube.com/watch?v=qkrJXGVj_OQ", "Sentadilla lenta (Goblet position)": "https://www.youtube.com/watch?v=aclHkVaku9U", "Rotaciones de tobillo": "https://www.youtube.com/watch?v=mzTQGYGI0Ng", "Sentadilla de cuerpo (Bodyweight Squat)": "https://www.youtube.com/watch?v=aclHkVaku9U", "Sentadilla Bulgara (Split Squat)": "https://www.youtube.com/watch?v=2C-uNgKwPLE", "Glute Bridge": "https://www.youtube.com/watch?v=wPM8icPu6H8", "Reverse Lunge (Estocada hacia atras)": "https://www.youtube.com/watch?v=Ry-wqegeKlE", "Bird Dog": "https://www.youtube.com/watch?v=wiFNA3sqjCA", "Glute Bridge con pausa larga": "https://www.youtube.com/watch?v=vtnpY_fYJ4M", "Jumping Jacks (suave)": "https://www.youtube.com/watch?v=c4DAnQ6DtF8", "Arm Circles + Hip Circles combinados": "https://www.youtube.com/watch?v=ndmSvkEdNQQ", "World's Greatest Stretch": "https://www.youtube.com/watch?v=-CiWQ2IvY34", "Inchworm con pausa en plank": "https://www.youtube.com/watch?v=SCJ9qcNPEOQ", "Squat + Press de brazos (sin peso)": "https://www.youtube.com/watch?v=ujNy4KGkMnQ", "Push-up": "https://www.youtube.com/watch?v=IODxDxX7oi4", "Remo con toalla en puerta (NUEVO)": "https://www.youtube.com/watch?v=rloXYB8M3vU", "Reverse Lunge alternado": "https://www.youtube.com/watch?v=5frs7_F2SrU", "Mountain Climbers": "https://www.youtube.com/watch?v=nmwgirgXLYM", "Glute Bridge con march": "https://www.youtube.com/watch?v=KsYwYl13IDc", "Plank to Downward Dog": "https://www.youtube.com/watch?v=4Lod28Vu-T8", "Cat-Cow": "https://www.youtube.com/watch?v=1Y0YjXS9sKI"};
-function reference(id,v){const e=ex[id];let url,label;const exact=videos[e.video];if(exact&&v===2&&(id==='push'||id==='side')){url=exact;label='Video de referencia';}else if(exact&&v===0&&['bridge','dead','bird'].includes(id)){url=exact;label='Video de referencia';}else{url='https://www.youtube.com/results?search_query='+encodeURIComponent(e.variants[v]+' técnica ejercicio');label='Buscar demostración de esta variante';}return `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`;}
-function currentEntry(id){let d=day();d.workouts=d.workouts||{};let k=session();d.workouts[k]=d.workouts[k]||{};if(!d.workouts[k][id])d.workouts[k][id]={variant:0,sets:[]};return d.workouts[k][id];}
-function exerciseMarkup(id,interactive){const e=ex[id],entry=interactive?currentEntry(id):{variant:0,sets:[]};let v=Number.isInteger(entry.variant)&&entry.variant>=0&&entry.variant<3?entry.variant:0;let h=`<article class="exercise"><h3>${esc(e.name)}</h3><p>${e.range} · deja unas 2 repeticiones en reserva</p>`;
-if(interactive){h+=`<label>Variante <select data-variant="${id}">${e.variants.map((s,i)=>`<option value="${i}" ${v===i?'selected':''}>${esc(s)}</option>`).join('')}</select></label>`;}else h+=`<p>${esc(e.variants[0])}</p>`;
-h+=`<details><summary>Técnica y demostración</summary><p>${esc(e.tip)}</p>${reference(id,v)}<p class="muted">Los enlaces externos requieren internet. Las búsquedas permiten elegir una demostración; no son videos verificados de cada variante.</p></details>`;
-if(interactive){h+='<div class="sets">';for(let i=0;i<setsCount();i++){let s=entry.sets[i]||{};h+=`<label>Serie ${i+1} <input aria-label="${esc(e.name)} serie ${i+1} repeticiones o segundos" type="number" min="0" max="999" step="1" data-reps="${id}" data-index="${i}" value="${esc(s.reps??'')}" placeholder="${e.target}"> <input aria-label="Completar ${esc(e.name)} serie ${i+1}" type="checkbox" data-set="${id}" data-index="${i}" ${s.done?'checked':''}></label>`;}h+='</div>';}
-return h+'</article>';}
-function renderWorkout(){let k=session(),d=day();$('session').value=k;$('duration').value=minutes();$('tName').textContent=k==='Z'?'Caminata o recuperación':'Sesión '+k+' · Cuerpo completo';$('tDesc').textContent=k==='Z'?'Elige un paseo cómodo o descanso según cómo te encuentres.':`${minutes()} min orientativos · ${setsCount()} serie(s) por ejercicio · sin prisa`;
-let week=Math.floor((parse(today)-parse(data.start))/604800000)+1;$('tMeta').textContent=week<1?'Antes del inicio del plan':week<=12?'Semana '+week+' de 12':'Después de las 12 semanas · mantén o revisa el plan';
-let prev=new Date(parse(today));prev.setDate(prev.getDate()-1);let pd=data.days[iso(prev)];let warning=k!=='Z'&&pd&&pd.ses&&pd.session!=='Z'?'<p class="notice">Ayer registraste una sesión. Considera hoy caminata o recuperación antes de otra sesión completa.</p>':'';
-if(k==='Z'){$('workout').innerHTML='<h3>Recuperación flexible</h3><p>Camina 5–30 minutos según tolerancia, o descansa. Si haces movilidad, usa movimientos suaves sin dolor.</p><button class="action" id="walkToGuide">Ver guía de caminatas</button>';$('walkToGuide').onclick=()=>{location.hash='zona2';showTab('zona2');};return;}
-$('workout').innerHTML=warning+'<h3>Calienta antes de comenzar</h3><p>Marcha suave, hombros y caderas, y unas repeticiones fáciles. Reserva 2 minutos en la versión corta y 3–5 en las otras. Descansa 45–90 s entre esfuerzos; amplía si lo necesitas.</p>'+(minutes()===10?'<p class="notice">Versión corta: piernas, empuje y espalda. El trabajo adicional de cadera y core queda para una sesión más larga.</p>':'')+routineIDs(k,minutes()===10).map(id=>exerciseMarkup(id,true)).join('')+`<label>Dificultad global <select id="effort"><option value="">Sin registrar</option>${['Fácil','Adecuada','Muy exigente'].map(v=>`<option ${d.effort===v?'selected':''}>${v}</option>`).join('')}</select></label><div class="actions"><button class="primary action" id="finishSession">Guardar sesión realizada</button></div><p class="muted">Guarda lo que alcanzaste a hacer. No necesitas marcar todas las series para registrar una sesión parcial.</p>`;
-$('workout').querySelectorAll('[data-variant]').forEach(el=>el.onchange=()=>{currentEntry(el.dataset.variant).variant=+el.value;save();renderWorkout();});
-$('workout').querySelectorAll('[data-reps],[data-set]').forEach(el=>el.onchange=()=>{let id=el.dataset.reps||el.dataset.set,entry=currentEntry(id),i=+el.dataset.index;entry.sets[i]=entry.sets[i]||{};if(el.dataset.reps){if(el.value!==''&&(!el.checkValidity()||!Number.isInteger(+el.value))){el.reportValidity();return;}entry.sets[i].reps=el.value===''?'':+el.value;}else entry.sets[i].done=el.checked;save();renderWeek();});
-$('effort').onchange=()=>{day().effort=$('effort').value;save();};$('finishSession').onclick=()=>{let ids=routineIDs(k,minutes()===10);let any=ids.some(id=>currentEntry(id).sets.some(s=>s&&(s.done||Number(s.reps)>0)));if(!any){status('Anota una serie o márcala como realizada antes de guardar.');return;}d.ses=true;d.session=k;d.duration=minutes();if(save())status('Sesión guardada. Lo que hiciste hoy suma.');renderChecks();renderWeek();renderProgress();};}
-const checks=[['ses','Sesión de fuerza realizada','Marca si entrenaste hoy, incluso una versión corta.'],['z2','Caminata realizada','Un paseo corto también suma.'],['pasos','Movimiento durante el día','Levantarte, caminar y hacer pausas.'],['core','Movilidad o core opcional','No es necesario hacerlo todos los días.']];
-function renderChecks(){$('checks').innerHTML='';for(const [k,t,s] of checks){const label=document.createElement('label');label.className='chk'+(day()[k]?' done':'');label.innerHTML=`<input type="checkbox" ${day()[k]?'checked':''}><div>${t}<small>${s}</small></div>`;label.querySelector('input').onchange=e=>{day()[k]=e.target.checked;if(k==='ses'&&e.target.checked&&session()!=='Z')day().session=session();save();renderChecks();renderWeek();renderProgress();};$('checks').appendChild(label);}}
-function renderWeek(){let mon=parse(today),wd=(mon.getDay()+6)%7;mon.setDate(mon.getDate()-wd);let n=0;$('wstrip').innerHTML='';for(let i=0;i<7;i++){let dt=new Date(mon);dt.setDate(mon.getDate()+i);let d=data.days[iso(dt)]||{},strong=!!d.ses;if(strong)n++;let p=d.ses||d.z2,other=d.pasos||d.core;let cell=document.createElement('div');cell.className='wcell'+(iso(dt)===today?' is-today':'')+(p?' full':other?' part':'');let k=/^[ABCZ]$/.test(d.session)?d.session:PLAN[i];cell.innerHTML=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'][i]+`<b>${k==='Z'?'Paseo':k}</b>`;$('wstrip').appendChild(cell);}$('weekSummary').textContent=`${n} de 3 sesiones base registradas esta semana. Las caminatas se muestran aparte en verde.`;}
-function num(v){return v!==''&&v!==null&&v!==undefined&&Number.isFinite(+v)?+v:null;}
-const weight=r=>{let n=num(r.p);return n!==null&&n>0?n:null;};
-const display=kg=>(data.unit==='lb'?kg*FACTOR:kg).toFixed(1);
-function renderProgress(){$('unit').value=data.unit;$('weightLabel').firstChild.textContent='Peso ('+data.unit+')';$('weightHeader').textContent='Peso ('+data.unit+')';const logs=data.log.filter(r=>r&&validDate(r.f)).slice().sort((a,b)=>a.f.localeCompare(b.f));let weights=logs.filter(r=>weight(r)!==null),last=weights.at(-1),first=weights[0],goal=180/FACTOR;let diff=last?Math.max(0,weight(last)-goal):null;let delta=weights.length>=2?weight(last)-weight(first):null;$('metrics').innerHTML=`<div class="metric">Último peso<b>${last?display(weight(last))+' '+data.unit:'Sin registro'}</b></div><div class="metric">Cambio desde inicio<b>${delta===null?'—':(delta>0?'+':'')+display(delta)+' '+data.unit}</b></div><div class="metric">Hasta 180 lb<b>${diff===null?'—':display(diff)+' '+data.unit}</b></div>`;let pct=first&&last&&weight(first)>goal?Math.max(0,Math.min(100,(weight(first)-weight(last))/(weight(first)-goal)*100)):last&&weight(last)<=goal?100:0;$('goalProgress').value=pct;$('goalText').textContent=last?`${pct.toFixed(0)}% del recorrido desde el primer peso registrado. Meta: ${display(goal)} ${data.unit}. No hay fecha límite.`:'Registra tu peso actual para iniciar el seguimiento. No se usa 205 lb como medición automática.';
-$('logBody').innerHTML=logs.length?logs.slice().reverse().map(r=>`<tr><td>${esc(r.f)}</td><td>${weight(r)!==null?display(weight(r)):'—'}</td><td>${esc(r.c||'—')}</td><td>${esc(r.u??'—')} ${esc(r.variant||'')}</td></tr>`).join(''):'<tr><td colspan="4">Aún no hay medidas registradas.</td></tr>';
-if(weights.length<2){$('weightChart').innerHTML='<p class="muted">La gráfica aparece con dos mediciones de peso.</p>';return;}
-let vals=weights.map(r=>weight(r)),lo=Math.min(...vals)-1,hi=Math.max(...vals)+1;let times=weights.map(r=>parse(r.f).getTime()),span=times.at(-1)-times[0]||1;let pts=vals.map((v,i)=>`${65+(times[i]-times[0])/span*510},${145-(v-lo)/(hi-lo)*120}`).join(' ');$('weightChart').innerHTML=`<svg class="chart" viewBox="0 0 620 195" role="img" aria-label="Evolución del peso entre ${esc(weights[0].f)} y ${esc(last.f)}"><title>Tendencia del peso en ${data.unit}. Valores en la tabla.</title><line x1="65" y1="145" x2="575" y2="145" stroke="#aaa"/><text x="5" y="25" font-size="13">${display(hi)}</text><text x="5" y="145" font-size="13">${display(lo)}</text><polyline points="${pts}" fill="none" stroke="#2a6e45" stroke-width="3"/><text x="65" y="180" font-size="13">${esc(weights[0].f)}</text><text x="495" y="180" font-size="13">${esc(last.f)}</text></svg>`;}
-$('startDate').value=data.start;$('startDate').onchange=()=>{if(validDate($('startDate').value)){data.start=$('startDate').value;save();renderWorkout();}};
-$('session').onchange=()=>{day().session=$('session').value;save();renderWorkout();renderWeek();};$('duration').onchange=()=>{day().duration=+$('duration').value;save();renderWorkout();};
-$('unit').onchange=()=>{let input=$('lgPeso');if(input.value&&num(input.value)>0)input.value=($('unit').value==='lb'?+input.value*FACTOR:+input.value/FACTOR).toFixed(1);data.unit=$('unit').value;save();renderProgress();};$('logDate').value=today;
-$('lgSave').onclick=()=>{let f=$('logDate').value;if(!validDate(f)||f>today){status('Elige una fecha válida, hasta hoy.');return;}let fields=['lgPeso','lgCint','lgPush'];for(const id of fields){if(!$(id).checkValidity()){$(id).reportValidity();return;}}let p=$('lgPeso').value,c=$('lgCint').value,u=$('lgPush').value;if(!p&&!c&&!u){status('Introduce al menos una medida.');return;}let existing=data.log.find(r=>r.f===f)||{f};if(existing.p||existing.c||existing.u){if(!confirm('Ya hay medidas en esta fecha. Actualizar solo los campos que has llenado?'))return;}let r={...existing};if(p)r.p=data.unit==='lb'?+p/FACTOR:+p;if(c)r.c=+c;if(u!=='')r.u=+u;if($('pushVariant').value.trim())r.variant=$('pushVariant').value.trim();data.log=data.log.filter(r=>r.f!==f);data.log.push(r);if(save())status('Medidas guardadas.');fields.forEach(id=>$(id).value='');$('pushVariant').value='';renderProgress();};
-let timerInterval=null,deadline=0,remaining=60,paused=true;
-function showTimer(){let n=Math.max(0,remaining);$('timer').textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');$('timerPause').textContent=paused?'Continuar':'Pausar';}
-function stopInterval(){clearInterval(timerInterval);timerInterval=null;}
-function tick(){remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));if(remaining===0){stopInterval();paused=true;status('Descanso terminado. Continúa cuando estés listo.');}showTimer();}
-function startTimer(s){stopInterval();remaining=s;deadline=Date.now()+s*1000;paused=false;showTimer();timerInterval=setInterval(tick,250);}
-$('timer60').onclick=()=>startTimer(60);$('timer90').onclick=()=>startTimer(90);$('timerPause').onclick=()=>{if(paused)startTimer(remaining||60);else{remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));stopInterval();paused=true;showTimer();}};$('timerStop').onclick=()=>{stopInterval();remaining=60;paused=true;showTimer();};document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!paused)tick();});
-$('exportData').onclick=()=>{let payload=data;if(readFailed){try{payload={unreadableOriginal:localStorage.getItem(KEY)};}catch(e){status('No se pudo acceder al registro original.');return;}}const blob=new Blob([JSON.stringify({format:'plan180-backup',version:2,exportedAt:new Date().toISOString(),data:payload},null,2)],{type:'application/json'});let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='plan180-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-function cleanImport(obj){if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error('Formato no válido');let incoming=obj.format==='plan180-backup'?obj.data:obj;if(!incoming||typeof incoming!=='object'||Array.isArray(incoming)||!Array.isArray(incoming.log)||!incoming.days||typeof incoming.days!=='object'||Array.isArray(incoming.days))throw Error('La copia no contiene days y log válidos.');if(incoming.start&&!validDate(incoming.start))throw Error('Fecha de inicio no válida.');const clean={days:{},log:[],unit:incoming.unit==='kg'?'kg':'lb',start:incoming.start||data.start};for(const r of incoming.log){if(!r||typeof r!=='object'||!validDate(r.f))throw Error('Fecha de medida no válida.');let out={f:r.f};for(const k of ['p','c','u'])if(r[k]!==undefined&&r[k]!==''&&r[k]!==null){const n=num(r[k]);if(n===null||n<0||(['p','c'].includes(k)&&n===0)||(k==='u'&&!Number.isInteger(n)))throw Error('Medida no válida.');out[k]=n;}if(typeof r.variant==='string')out.variant=r.variant.slice(0,80);clean.log.push(out);}for(const [f,d]of Object.entries(incoming.days)){if(!validDate(f)||!d||typeof d!=='object'||Array.isArray(d))throw Error('Registro diario no válido.');let out={};for(const k of ['ses','z2','pasos','core'])if(d[k]!==undefined)out[k]=!!d[k];if(/^[ABCZ]$/.test(d.session))out.session=d.session;if([10,20,30].includes(+d.duration))out.duration=+d.duration;if(['Fácil','Adecuada','Muy exigente'].includes(d.effort))out.effort=d.effort;if(d.workouts){out.workouts={};for(const k of ['A','B','C'])if(d.workouts[k]){out.workouts[k]={};for(const id of routines[k]){let e=d.workouts[k][id];if(!e)continue;if(!Array.isArray(e.sets))throw Error('Series no válidas.');out.workouts[k][id]={variant:Number.isInteger(e.variant)&&e.variant>=0&&e.variant<3?e.variant:0,sets:e.sets.slice(0,3).map(s=>{if(!s)return {};let n=num(s.reps);if(n!==null&&(n<0||n>999||!Number.isInteger(n)))throw Error('Repeticiones no válidas.');return {done:!!s.done,reps:n??''};})};}}}clean.days[f]=out;}return clean;}
-$('importData').onclick=()=>$('importFile').click();$('importFile').onchange=async()=>{const file=$('importFile').files[0];if(!file)return;try{if(file.size>5*1024*1024)throw Error('Archivo demasiado grande (máximo 5 MB).');const incoming=cleanImport(JSON.parse(await file.text()));if(readFailed)throw Error('Primero exporta y resuelve el registro original no legible.');if(!confirm('Importar '+incoming.log.length+' medidas y '+Object.keys(incoming.days).length+' días? Se combinarán fechas; en las coincidentes se usará la copia importada. Exporta antes si quieres conservar el estado actual.'))return;const merged=new Map(data.log.map(r=>[r.f,r]));incoming.log.forEach(r=>merged.set(r.f,r));data.log=[...merged.values()].sort((a,b)=>a.f.localeCompare(b.f));for(const [f,d]of Object.entries(incoming.days))data.days[f]=d;data.start=incoming.start;data.unit=incoming.unit;const ok=save();$('startDate').value=data.start;render();if(ok)status('Copia importada y guardada.');}catch(e){status('No se importó el archivo: '+e.message);}finally{$('importFile').value='';}};
-$('resetAll').onclick=()=>{if(confirm('Borrar todos los registros de este navegador? Exporta antes si quieres conservarlos.')){try{localStorage.removeItem(KEY);location.reload();}catch(e){status('No se pudieron borrar los registros.');}}};
-function render(){renderWorkout();renderChecks();renderWeek();renderProgress();}
-$('routineLibrary').innerHTML=Object.entries(routines).map(([k,ids])=>`<details><summary>Sesión ${k} · Cuerpo completo</summary>${ids.map(id=>exerciseMarkup(id,false)).join('')}</details>`).join('');
-render();showTimer();showTab(location.hash.slice(1)||'hoy');if(readFailed)status('No se pudo leer el registro anterior. No se sobrescribirá: exporta la copia original.');else save();
-// Refresh daily context after midnight without requiring a full reload.
-setInterval(()=>{const now=iso(new Date());if(now!==today){today=now;stopInterval();paused=true;remaining=60;showTimer();$('logDate').value=today;render();}},30000);
-})();
+var KEY='plan180',LB=2.20462;
+var $=function(id){return document.getElementById(id)};
+var data;try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){data={}}
+if(typeof data!=='object'||Array.isArray(data))data={};
+data.days=data.days&&typeof data.days==='object'?data.days:{};
+data.log=Array.isArray(data.log)?data.log:[];
+if(data.unit!=='kg')data.unit='lb';
+data.equip=data.equip||'casa';data.mins=data.mins||20;data.level=data.level||1;data.lvl=data.lvl||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function iso(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x}
+var now=new Date();now.setHours(0,0,0,0);var today=iso(now);
+var isDec=now.getMonth()===11;
+function dayRec(k){return data.days[k]||(data.days[k]={})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
-</script></body></html>
+/* ---------- ejercicios ---------- */
+var EQ={casa:'Casa',bandas:'Bandas',mancuernas:'Mancuernas',gym:'Gym'};
+var X={
+ squat:{n:'Sentadilla',r:'8–12',casa:[['Sentadilla a silla','box squat to chair'],['Sentadilla libre','bodyweight squat proper form'],['Sentadilla lenta, 3 s bajando','tempo bodyweight squat']],bandas:['Sentadilla con banda bajo los pies','resistance band squat'],mancuernas:['Sentadilla goblet con mancuerna','goblet squat dumbbell'],gym:['Prensa de piernas o sentadilla goblet','leg press machine form'],t:'Pies al ancho de hombros, pecho arriba, rodillas en la dirección de los pies. Baja hasta donde controles.'},
+ push:{n:'Flexión de pecho',r:'6–12',casa:[['Flexión inclinada en mesa firme o encimera','incline push up kitchen counter'],['Flexión con rodillas','knee push up form'],['Flexión en el suelo','push up proper form']],mancuernas:['Press de pecho en el piso con mancuernas','dumbbell floor press'],gym:['Press de pecho en máquina o con mancuernas','chest press machine form'],t:'Cuerpo recto como tabla, codos a unos 45° del cuerpo. Mientras más alto el apoyo, más fácil.'},
+ row:{n:'Remo (espalda)',r:'10–12',casa:[['Remo con mochila con libros, dos manos','backpack bent over row'],['Remo con mochila a una mano, apoyado en silla','one arm backpack row'],['Remo con mochila, pausa 2 s arriba','backpack row pause']],bandas:['Remo con banda pisándola, torso inclinado','bent over resistance band row'],mancuernas:['Remo a una mano con mancuerna, apoyado en silla','one arm dumbbell row'],gym:['Remo en polea o máquina, o jalón al pecho','seated cable row form'],t:'Espalda recta, jala con el codo hacia la cadera y junta los omóplatos. Es el ejercicio que más protege hombros y postura.'},
+ bridge:{n:'Puente de glúteos',r:'10–15',casa:[['Puente de glúteos','glute bridge form'],['Puente con pausa de 2 s arriba','glute bridge pause'],['Puente a una pierna','single leg glute bridge']],bandas:['Puente con banda en las rodillas','banded glute bridge'],mancuernas:['Puente con mancuerna sobre la cadera','dumbbell glute bridge'],gym:['Hip thrust apoyado en banco','hip thrust form'],t:'Empuja con los talones y aprieta glúteos arriba, sin arquear la zona lumbar.'},
+ dead:{n:'Dead bug',r:'6–10 c/lado',core:1,casa:[['Dead bug tocando un talón a la vez','dead bug heel taps'],['Dead bug brazo y pierna opuestos','dead bug exercise'],['Dead bug lento con pausa','dead bug slow controlled']],t:'Espalda baja pegada al piso todo el tiempo. Si se despega, acorta el movimiento.'},
+ split:{n:'Zancada estática',r:'8–10 c/pierna',casa:[['Zancada estática con mano en la pared','assisted split squat'],['Zancada estática','split squat form'],['Zancada estática lenta, 3 s bajando','tempo split squat']],mancuernas:['Zancada estática con mancuernas','dumbbell split squat'],gym:['Zancada estática con mancuernas','dumbbell split squat'],t:'Pies separados como en un paso largo, baja recto. Ambos pies quedan en el piso.'},
+ hinge:{n:'Bisagra de cadera',r:'10–12',casa:[['Bisagra tocando la pared con la cadera','hip hinge wall drill'],['Buenos días sin peso','bodyweight good morning'],['Bisagra con mochila con libros','backpack romanian deadlift']],bandas:['Peso muerto rumano con banda','resistance band romanian deadlift'],mancuernas:['Peso muerto rumano con mancuernas','dumbbell romanian deadlift'],gym:['Peso muerto rumano con mancuernas','dumbbell romanian deadlift'],t:'Rodillas un poco dobladas, lleva la cadera atrás con la espalda recta hasta sentir la parte de atrás del muslo.'},
+ bird:{n:'Bird dog',r:'6–10 c/lado',core:1,casa:[['Bird dog solo con la pierna','bird dog beginner'],['Bird dog brazo y pierna','bird dog exercise'],['Bird dog con pausa de 3 s','bird dog hold']],t:'En cuatro apoyos, estira brazo y pierna contrarios sin que se mueva la cadera.'},
+ lunge:{n:'Zancada atrás',r:'8–10 c/pierna',casa:[['Paso atrás corto con apoyo','assisted reverse lunge'],['Zancada atrás','reverse lunge form'],['Zancada atrás lenta','slow reverse lunge']],mancuernas:['Zancada atrás con mancuernas','dumbbell reverse lunge'],gym:['Zancada atrás con mancuernas','dumbbell reverse lunge'],t:'Da el paso atrás y baja la rodilla de atrás hacia el piso. Vuelve empujando con la pierna de adelante.'},
+ side:{n:'Plancha lateral',r:'15–30 s c/lado',core:1,casa:[['Plancha lateral con rodillas','side plank on knees'],['Plancha lateral','side plank form'],['Plancha lateral con elevaciones de cadera','side plank hip dips']],t:'Codo debajo del hombro, cuerpo en línea. Respira normal.'}
+};
+var S={A:['squat','push','row','bridge','dead'],B:['split','row','push','hinge','bird'],C:['lunge','push','row','bridge','side']};
+var SN={A:'Sesión A',B:'Sesión B',C:'Sesión C'};
+function lv(id){var v=data.lvl[id];return v>=1&&v<=3?v:data.level}
+function variant(id,eq){var e=X[id];eq=eq||data.equip;
+  if(eq!=='casa'&&!e.core){var alt=e[eq]||(eq==='gym'&&e.mancuernas);if(alt)return{name:alt[0],q:alt[1],loaded:true}}
+  var c=e.casa[lv(id)-1];return{name:c[0],q:c[1],loaded:false}}
+function ytURL(q){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q)}
+
+/* ---------- rotación ---------- */
+function sessionDays(){return Object.keys(data.days).filter(function(k){var d=data.days[k];return d&&d.ses&&/^[ABC]$/.test(d.session||'')}).sort()}
+function nextSession(){var d=dayRec(today);if(d.ses&&S[d.session])return d.session;
+  var all=sessionDays().filter(function(k){return k<today});if(!all.length)return 'A';
+  var last=data.days[all[all.length-1]].session;return{A:'B',B:'C',C:'A'}[last]}
+function rounds(){return data.mins===30?3:2}
+function routine(k){return data.mins===10?S[k].slice(0,3):S[k]}
+
+/* ---------- HOY ---------- */
+function weekDates(){var wd=(now.getDay()+6)%7,mon=new Date(now);mon.setDate(now.getDate()-wd);var out=[];for(var i=0;i<7;i++){var d=new Date(mon);d.setDate(mon.getDate()+i);out.push(d)}return out}
+function chipRow(el,opts,cur,cb){el.innerHTML='';opts.forEach(function(o){var b=document.createElement('button');b.className='chip'+(o[0]===cur?' on':'');b.textContent=o[1];b.onclick=function(){cb(o[0])};el.appendChild(b)})}
+var restTimer=null;
+function renderHoy(){
+  var k=nextSession(),d=dayRec(today);
+  var y=new Date(now);y.setDate(y.getDate()-1);var yd=data.days[iso(y)];
+  var hint='';
+  if(!d.ses&&yd&&yd.ses)hint='<div class="banner amber">Ayer hiciste fuerza. Lo ideal hoy es caminar y dejar la sesión '+k.slice(-1)+' para mañana, pero si hoy es el único día que puedes, hazla.</div>';
+  var ws=weekDates().map(iso),done=ws.filter(function(x){var r=data.days[x];return r&&r.ses}).length,goal=isDec?4:3;
+  if(!d.ses&&done>=goal)hint='<div class="banner green">Ya cumpliste las '+goal+' sesiones de la semana. Hoy camina o descansa; si igual quieres entrenar, adelante.</div>';
+  var fx=feelStreak();
+  if(fx==='facil'&&data.level<3)hint+='<div class="banner green"><b>Dos sesiones seguidas marcadas como fáciles.</b> ¿Subimos a nivel '+(data.level+1)+'?<br><button class="btn" id="lvUp">Subir de nivel</button></div>';
+  if(fx==='duro'&&data.level>1)hint+='<div class="banner amber"><b>Dos sesiones seguidas marcadas como duras.</b> No hay problema en bajar un nivel un tiempo.<br><button class="btn" id="lvDown">Bajar a nivel '+(data.level-1)+'</button></div>';
+  $('hint').innerHTML=hint;
+  if($('lvUp'))$('lvUp').onclick=function(){data.level++;data.lvl={};markLevel();save();render()};
+  if($('lvDown'))$('lvDown').onclick=function(){data.level--;data.lvl={};markLevel();save();render()};
+  $('decBanner').innerHTML=isDec?'<div class="banner amber"><b>Modo diciembre:</b> la meta es mantener. Tienes más tiempo, así que la semana pide 4 sesiones y caminatas más largas. <a href="#" id="toDec">Reglas de comida para las fiestas</a></div>':'';
+  if($('toDec'))$('toDec').onclick=function(e){e.preventDefault();show('comida');setTimeout(function(){$('dec').scrollIntoView({behavior:'smooth'})},50)};
+  $('tKick').textContent=d.ses?'Hecha hoy':'Te toca';
+  $('tName').textContent=SN[k];
+  $('tSub').textContent=routine(k).length+' ejercicios · '+rounds()+' rondas · nivel '+data.level+(data.equip!=='casa'?' · '+EQ[data.equip]:'');
+  chipRow($('timeChips'),[[10,'10 min'],[20,'20 min'],[30,'30 min']],data.mins,function(v){data.mins=v;save();renderHoy()});
+  chipRow($('equipChips'),Object.keys(EQ).map(function(x){return[x,EQ[x]]}),data.equip,function(v){data.equip=v;save();render()});
+  var h='<p class="warm">3 min de calentamiento, luego haz los ejercicios en circuito y repite '+rounds()+' veces.</p>';
+  routine(k).forEach(function(id,i){var e=X[id],v=variant(id);
+    h+='<div class="ex" data-id="'+id+'"><button class="ex-head"><span class="ex-n">'+(i+1)+'</span><span class="ex-t"><b>'+esc(v.name)+'</b><span>'+esc(e.n)+'</span></span><span class="ex-r">'+esc(e.r)+'</span></button>'+
+    '<div class="ex-body"><p>'+esc(e.t)+(v.loaded?' Sube resistencia o peso cuando llegues al tope del rango.':'')+'</p><div class="ex-actions"><a class="btn yt" target="_blank" rel="noopener" href="'+ytURL(v.q)+'">▶ Ver demostración</a>'+
+    (v.loaded?'':'<button class="btn" data-l="-1"'+(lv(id)<=1?' disabled':'')+'>Más fácil</button><button class="btn" data-l="1"'+(lv(id)>=3?' disabled':'')+'>Más difícil</button>')+'</div></div></div>'});
+  $('exList').innerHTML=h;
+  $('exList').querySelectorAll('.ex').forEach(function(box){var id=box.dataset.id;
+    box.querySelector('.ex-head').onclick=function(){box.classList.toggle('open')};
+    box.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){data.lvl[id]=Math.max(1,Math.min(3,lv(id)+ +b.dataset.l));save();renderHoy();var nb=$('exList').querySelector('[data-id="'+id+'"]');if(nb)nb.classList.add('open')}})});
+  var db=$('doneBtn');
+  if(d.ses){db.className='big done';db.textContent='✓ '+SN[d.session]+' hecha · tocar para deshacer';db.onclick=function(){delete d.ses;delete d.session;delete d.effort;save();renderHoy()}}
+  else{db.className='big red';db.textContent='Sesión hecha';db.onclick=function(){d.ses=true;d.session=k;d.mins=data.mins;d.equip=data.equip;d.level=data.level;save();renderHoy()}}
+  $('feelBox').innerHTML=d.ses?'<p class="muted" style="margin-top:12px">¿Cómo se sintió? (opcional, ayuda a saber cuándo subir)</p><div class="feel"><button data-f="facil">Fácil</button><button data-f="bien">Bien</button><button data-f="duro">Duro</button></div>':'';
+  $('feelBox').querySelectorAll('[data-f]').forEach(function(b){if(d.effort===b.dataset.f)b.classList.add('on');b.onclick=function(){d.effort=d.effort===b.dataset.f?undefined:b.dataset.f;save();renderHoy()}});
+  var wb=$('walkBtn');wb.className=d.walk?'big done':'big ghost';wb.textContent=d.walk?'✓ Caminé hoy':'Caminé hoy (20+ min)';
+  wb.onclick=function(){d.walk=!d.walk;save();renderHoy()};
+  var names=['L','M','M','J','V','S','D'],wh='';
+  weekDates().forEach(function(dt,i){var r=data.days[iso(dt)]||{};wh+='<div class="wd'+(iso(dt)===today?' today-c':'')+(r.ses?' s':r.walk?' w':'')+'">'+names[i]+'<b>'+(r.ses?(r.session||'✓'):r.walk?'🚶':'·')+'</b></div>'});
+  $('week').innerHTML=wh;
+  var walks=ws.filter(function(x){var r=data.days[x];return r&&r.walk}).length;
+  $('weekTxt').textContent=done+' de '+goal+' sesiones · '+walks+' caminata'+(walks===1?'':'s')+'. Verde = fuerza, beige = caminata.';
+}
+function feelStreak(){var ks=sessionDays().filter(function(k){return data.days[k].effort&&!(data.levelSet&&k<=data.levelSet)});if(ks.length<2)return null;var a=data.days[ks[ks.length-1]].effort,b=data.days[ks[ks.length-2]].effort;return a===b&&(a==='facil'||a==='duro')?a:null}
+function markLevel(){data.levelSet=today}
+$('restBtn').onclick=function(){clearInterval(restTimer);var t=60;$('restT').textContent='1:00';restTimer=setInterval(function(){t--;$('restT').textContent=t>0?'0:'+(t<10?'0':'')+t:'¡Listo!';if(t<=0){clearInterval(restTimer);try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}},1000)};
+
+/* ---------- PLAN ---------- */
+function renderPlan(){
+  chipRow($('planEquip'),Object.keys(EQ).map(function(x){return[x,EQ[x]]}),data.equip,function(v){data.equip=v;save();render()});
+  var h='';['A','B','C'].forEach(function(k){h+='<div class="card"><div class="ses-title">'+SN[k]+'</div><ul class="clean">';S[k].forEach(function(id,i){var v=variant(id);h+='<li>'+(i<3?'':'<span class="muted">(20–30 min) </span>')+'<b>'+esc(v.name)+'</b> · '+esc(X[id].r)+'</li>'});h+='</ul></div>'});
+  h+='<p class="muted">10 min: los 3 primeros ejercicios, 2 rondas. 20 min: los 5, 2 rondas. 30 min: los 5, 3 rondas.</p>';
+  $('planSessions').innerHTML=h;
+}
+
+/* ---------- PROGRESO ---------- */
+function wt(r){var n=Number(r&&r.p);return isFinite(n)&&n>0?n:null}
+function show2(kg){return data.unit==='lb'?(kg*LB).toFixed(1):kg.toFixed(1)}
+function renderProg(){
+  chipRow($('unitChips'),[['lb','Libras'],['kg','Kilos']],data.unit,function(v){data.unit=v;save();renderProg()});
+  $('wLabel').textContent='Peso ('+data.unit+')';
+  var ws=data.log.filter(function(r){return wt(r)!==null}).sort(function(a,b){return a.f<b.f?-1:1}),goal=180/LB,u=' '+data.unit;
+  if(ws.length){var first=wt(ws[0]),last=wt(ws[ws.length-1]);
+    $('stLast').textContent=show2(last);
+    var dl=last-first;$('stDelta').textContent=ws.length>1?(dl<=0?'−':'+')+show2(Math.abs(dl)):'—';
+    $('stLeft').textContent=last>goal?show2(last-goal):'¡Meta!';
+    var pct=first>goal?Math.max(0,Math.min(100,(first-last)/(first-goal)*100)):100;
+    $('bar').style.width=pct+'%';$('barTxt').textContent='Meta: '+(data.unit==='lb'?'180 lb':'81.6 kg')+' · '+Math.round(pct)+'% del camino desde tu primer registro';
+  }else{['stLast','stDelta','stLeft'].forEach(function(i){$(i).textContent='—'});$('bar').style.width='0';$('barTxt').textContent='Registra tu primer peso para ver el avance hacia 180 lb.'}
+  var svg='',pts=ws.slice(-16);
+  if(pts.length>=2){var vals=pts.map(function(r){return +show2(wt(r))}),g=+show2(goal),mx=Math.max.apply(null,vals.concat(g)),mn=Math.min.apply(null,vals.concat(g)),pad=(mx-mn)*.12||2;mx+=pad;mn-=pad;
+    var X0=8,W=304,Y=function(v){return 14+(mx-v)/(mx-mn)*152};
+    svg+='<line x1="0" x2="320" y1="'+Y(g)+'" y2="'+Y(g)+'" stroke="#2a6e45" stroke-dasharray="4 4" stroke-width="1.5"/><text x="316" y="'+(Y(g)-5)+'" text-anchor="end" font-size="11" fill="#2a6e45" font-weight="700">'+g+'</text>';
+    var p=vals.map(function(v,i){return(X0+i*W/(vals.length-1)).toFixed(1)+','+Y(v).toFixed(1)});
+    svg+='<polyline points="'+p.join(' ')+'" fill="none" stroke="#c03518" stroke-width="2.5" stroke-linejoin="round"/>';
+    p.forEach(function(q){var c=q.split(',');svg+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="3.5" fill="#c03518"/>'});
+  }else svg='<text x="160" y="92" text-anchor="middle" font-size="13" fill="#6b635b">El gráfico aparece con dos registros</text>';
+  $('chart').innerHTML=svg;
+  var rows=data.log.slice().sort(function(a,b){return a.f<b.f?1:-1}).slice(0,8);
+  $('recent').innerHTML=rows.length?'<table><thead><tr><th>Fecha</th><th>Peso</th><th>Cintura</th></tr></thead><tbody>'+rows.map(function(r){return'<tr><td>'+esc(r.f)+'</td><td>'+(wt(r)?show2(wt(r))+u:'—')+'</td><td>'+(r.c?esc(r.c)+' cm':'—')+'</td></tr>'}).join('')+'</tbody></table>':'<p class="muted">Aún no hay registros.</p>';
+}
+$('saveW').onclick=function(){var w=parseFloat($('inW').value),c=parseFloat($('inC').value);
+  if(!(w>0)&&!(c>0)){$('wStatus').textContent='Escribe tu peso.';return}
+  if(w>0&&(data.unit==='lb'?(w<80||w>500):(w<36||w>230))){$('wStatus').textContent='Revisa el número, parece fuera de rango.';return}
+  var r=data.log.filter(function(x){return x.f===today})[0]||{f:today};
+  if(w>0)r.p=+(data.unit==='lb'?w/LB:w).toFixed(2);if(c>0)r.c=c;
+  data.log=data.log.filter(function(x){return x.f!==today});data.log.push(r);save();
+  $('inW').value='';$('inC').value='';$('wStatus').textContent='Guardado.';renderProg()};
+
+/* ---------- copia ---------- */
+$('exportBtn').onclick=function(){var blob=new Blob([JSON.stringify({format:'plan180-backup',version:3,exported:new Date().toISOString(),data:data},null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='plan180-'+today+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);$('bkStatus').textContent='Copia descargada.'};
+$('importBtn').onclick=function(){$('importFile').click()};
+$('importFile').onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var o=JSON.parse(rd.result),inc=o&&o.format==='plan180-backup'?o.data:o;if(!inc||typeof inc!=='object')throw 0;
+  var ok=/^\d{4}-\d{2}-\d{2}$/;
+  if(inc.days&&typeof inc.days==='object')Object.keys(inc.days).forEach(function(k){if(ok.test(k)&&inc.days[k]&&typeof inc.days[k]==='object')data.days[k]=inc.days[k]});
+  if(Array.isArray(inc.log))inc.log.forEach(function(r){if(r&&ok.test(r.f)){data.log=data.log.filter(function(x){return x.f!==r.f});data.log.push(r)}});
+  ['unit','equip','mins','level','lvl','start'].forEach(function(k){if(inc[k]!==undefined&&data[k]===undefined)data[k]=inc[k]});
+  save();render();$('bkStatus').textContent='Copia importada.'}catch(e){$('bkStatus').textContent='Ese archivo no es una copia válida.'}};rd.readAsText(f);this.value=''};
+$('resetBtn').onclick=function(){if(confirm('Esto borra todos los registros de este dispositivo. ¿Seguro? Exporta una copia antes si la quieres conservar.')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+
+/* ---------- nav ---------- */
+function show(t){document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});document.querySelectorAll('main section').forEach(function(s){s.classList.toggle('on',s.id==='s-'+t)});window.scrollTo(0,0)}
+document.querySelectorAll('#nav button').forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+function render(){renderHoy();renderPlan();renderProg()}
+render();save();
+})();
+</script>
+</body>
+</html>
